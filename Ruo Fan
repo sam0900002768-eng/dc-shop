@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喜多小舖 | Discord 數位裝飾代購</title>
+    <style>
+        :root {
+            --bg-dark: #1e1f22;
+            --bg-card: #2b2d31;
+            --bg-header: #111214;
+            --accent: #5865f2;
+            --accent-hover: #4752c4;
+            --text-main: #f2f3f5;
+            --text-muted: #b5bac1;
+            --border-color: #3f4147;
+            --highlight: #23a559;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--bg-header);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            background-color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            background: linear-gradient(135deg, #2b2d31 0%, #1e1f22 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(88, 101, 242, 0.2);
+            color: #949cf7;
+            border: 1px solid var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .product-icon {
+            width: 100%;
+            height: 120px;
+            background-color: #1e1f22;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            border: 1px dashed var(--border-color);
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--highlight);
+        }
+
+        .btn-buy {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .info-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-box ul {
+            margin-left: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .info-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        .merchant-info {
+            background-color: #232428;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .merchant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .merchant-item {
+            background-color: var(--bg-card);
+            padding: 1rem 1.25rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .merchant-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .merchant-value {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--bg-header);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">喜多小舖 <span>SHOP</span></div>
+        <nav>
+            <a href="#products">販售商品</a>
+            <a href="#process">交易流程</a>
+            <a href="#about">關於與聯絡資訊</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="badge">無需海外信用卡・快速安全代購</div>
+        <h1>喜多小舖｜Discord 個人化數位裝飾代購</h1>
+        <p>專營 Discord 商店（Shop）全系列虛擬裝飾商品代購，包含頭像裝飾、個人資料動態特效、個人資料外框與名牌款式。</p>
+    </section>
+
+    <main class="container">
+        <h2 id="products" class="section-title">販售商品一覽</h2>
+        <div class="products-grid">
+
+            <div class="product-card">
+                <div>
+                    <div class="product-icon">🎭</div>
+                    <div class="product-title">頭像裝飾 (Avatar Decorations)</div>
+                    <div class="product-desc">為您的 Discord 個人頭像增添動態主題邊框（支援官方商店常駐款與聯名限定系列），購買後永久收藏可隨時切換。</div>
+                </div>
+                <div class="product-footer">
+                    <span class="price">NT$ 160 起</span>
+                    <button class="btn-buy" onclick="orderAlert('頭像裝飾')">洽詢下單</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <div class="product-icon">✨</div>
+                    <div class="product-title">個人資料效果 (Profile Effects)</div>
+                    <div class="product-desc">當其他使用者點擊查看您的個人資料卡片時，播放專屬全版面炫目動態視覺特效，購買後永久擁有。</div>
+                </div>
+                <div class="product-footer">
+                    <span class="price">NT$ 180 起</span>
+                    <button class="btn-buy" onclick="orderAlert('個人資料效果')">洽詢下單</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <div class="product-icon">🖼️</div>
+                    <div class="product-title">個人資料外框 (Profile Frames)</div>
+                    <div class="product-desc">自訂整個 Discord 個人資料彈出卡片的外圍裝飾框架，展現獨特個人風格，支援多款官方商店主題。</div>
+                </div>
+                <div class="product-footer">
+                    <span class="price">NT$ 160 起</span>
+                    <button class="btn-buy" onclick="orderAlert('個人資料外框')">洽詢下單</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div>
+                    <div class="product-icon">🏷️</div>
+                    <div class="product-title">商店組合包 / 名牌 (Bundles & Nameplates)</div>
+                    <div class="product-desc">同系列「頭像裝飾 + 個人資料效果」優惠組合包，以及聊天室與成員列表專屬造型名牌代購。</div>
+                </div>
+                <div class="product-footer">
+                    <span class="price">NT$ 290 起</span>
+                    <button class="btn-buy" onclick="orderAlert('商店組合包 / 名牌')">洽詢下單</button>
+                </div>
+            </div>
+
+        </div>
+
+        <h2 id="process" class="section-title">交易流程與購買須知</h2>
+        <div class="info-box">
+            <ul>
+                <li><strong>1. 確認商品款式：</strong>請透過下方聯絡電話聯繫，提供您欲購買的 Discord Shop 商品名稱或截圖。</li>
+                <li><strong>2. 報價與付款：</strong>確認當日匯率與商品價格後，將提供專屬歐付寶收款連結進行付款。</li>
+                <li><strong>3. 交付方式：</strong>確認款項入帳後，於 10～30 分鐘內透過 Discord 好友贈禮（Gift）功能發送至您的帳號，無需提供帳號密碼。</li>
+                <li><strong>4. 退換貨說明：</strong>本賣場販售之商品屬「非以有形媒介提供之數位內容」，一經發送兌換完成後恕不接受退貨或退款。</li>
+            </ul>
+        </div>
+
+        <h2 id="about" class="section-title">關於賣場與聯絡資訊</h2>
+        <div class="merchant-info">
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                本網站提供合法數位虛擬商品代購服務。若有任何訂單問題、報價需求或售後諮詢，歡迎透過以下與金流平台相符之聯絡資訊與我們聯繫：
+            </p>
+            <div class="merchant-grid">
+                <div class="merchant-item">
+                    <div class="merchant-label">歐付寶會員編號</div>
+                    <div class="merchant-value">2525031</div>
+                </div>
+                <div class="merchant-item">
+                    <div class="merchant-label">聯絡行動電話</div>
+                    <div class="merchant-value">0900002768</div>
+                </div>
+                <div class="merchant-item">
+                    <div class="merchant-label">客服服務時間</div>
+                    <div class="merchant-value">每日 13:00 - 23:00</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 喜多小舖 | 歐付寶會員編號：2525031 | 聯絡電話：0900002768 | 本站與 Discord 官方無從屬關係，僅提供合法代購服務。</p>
+    </footer>
+
+    <script>
+        function orderAlert(itemName) {
+            alert('您選擇了【' + itemName + '】\n請撥打或傳訊至喜多小舖聯絡電話：0900002768 確認款式並取得歐付寶專屬付款連結！');
+            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
